@@ -1,5 +1,5 @@
 {
-    "Personal / Commission":{
+    "Personal GIF":{
 		"mokona":
         {
         "link":"../../assets/drawings/mokona.gif",
@@ -39,49 +39,53 @@
         {
         "link":"../../assets/drawings/walk.gif",
         "color":""
-        },
-        
-        "Commission - Bull Transformation":
+        }
+},
+"Commission":{
+        "Bull Transformation":
         {
         "link":"https://www.youtube.com/watch?v=9ifBDyVCeAY",
         "color":""
         },
 
-        "Commission - Stratera Youtube Intro":
+        "Stratera Youtube Intro":
         {
         "link":"https://www.youtube.com/watch?v=SU9tRkYD_vE",
         "color":""
         },
 
-        "Commission - Gibes Youtube Intro":
+        "Gibes Youtube Intro":
         {
         "link":"https://www.youtube.com/watch?v=MRIpPvY7-JQ",
         "color":""
         },
 
-        "Commission - Batman Animatic":
+        "Batman Animatic":
         {
         "link":"https://www.youtube.com/watch?v=l8Yrg3vXusk",
         "color":""
         },
-
-        "Collab - Beast Rising":
+		"HypnosisSoft - Game (PV)":
+        {
+        "link":"https://x.com/hypnosissoft/status/1803133436623986990",
+        "color":"yellow"
+        }
+},
+ "Personal":{       
+        "Beast Rising":
         {
         "link":"https://www.youtube.com/watch?v=QMRCFCVoNao",
         "color":""
         },
 
-        "Collab - Road to El Dorado":
+        "Road to El Dorado":
         {
         "link":"https://www.youtube.com/watch?v=C_CuRekPF4k",
         "color":""
-        },
-
-        "HypnosisSoft - Game (PV)":
-        {
-        "link":"https://x.com/hypnosissoft/status/1803133436623986990",
-        "color":"yellow"
         }
+        
+
+        
     },
 
     "Atomic Cartoons":{
@@ -213,6 +217,12 @@
         {
         "link":"https://www.youtube.com/watch?v=iZw1_2PFsZE",
         "color":""
+        },
+        
+        "Vampire Survivors : Legacy of the Bloodmoon (Animated Malice 0:18)":
+        {
+        "link":"https://youtu.be/hzs7c8XppPw?t=18",
+        "color":"pink"
         },
 
         "Nova Island (PV)":

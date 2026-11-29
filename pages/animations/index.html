@@ -10,12 +10,110 @@
 .card{position:relative;display:flex;flex-direction:column;padding:15px;background:#f9f9f9;box-shadow:0 2px 5px #0002;text-align:left;cursor:pointer;transition:opacity .3s}
 .card:hover{opacity:.5;background-size:contain;background-repeat:no-repeat;background-position:center}
 .gif-card{aspect-ratio:1;justify-content:center;align-items:center;gap:5px;background-size:contain;background-repeat:no-repeat;background-position:center}
-.link-icon{position:absolute;right:5px;bottom:0;width:32px;height:32px;background-size:contain;background-repeat:no-repeat;background-position:center;pointer-events:none}
-.studio-title{margin-bottom:6px;font-size:18px;font-weight:bold}
-.project-label{display:block;margin-bottom:4px;font-size:15px}
-.tag{--s:5px;border:0;padding:5px;clip-path:polygon(0 0,calc(100% - var(--s)) 0,100% var(--s),100% 100%,var(--s) 100%,0 calc(100% - var(--s)));transform-origin:center;transition:transform .3s cubic-bezier(.25,.46,.45,.94)}
-.tag:hover{cursor:pointer;transform:rotate(-3deg)}
-@media(max-width:600px){.grid-container{display:flex;flex-direction:column}.card{width:calc(100% - 16px);height:50px;margin:0 8px 0 0;padding:10px;overflow:hidden}.studio-title{margin-bottom:4px;font-size:14px}.project-label{margin-bottom:2px;overflow:hidden;font-size:13px;white-space:nowrap;text-overflow:ellipsis}}
+.link-icon{position:absolute;right:5px;top:5;width:28px;height:28px;background-size:contain;background-repeat:no-repeat;background-position:center;pointer-events:none}
+
+.studio-title {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 38px;
+  margin: -15px -15px 10px;
+  justify-content: center;
+  background: linear-gradient(180deg, #6a5acd, #f093fb);
+
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.studio-title::before {
+  content: "";
+  position: absolute;
+  left: 12px;
+  width: 34px;
+  height: 10px;
+}
+
+
+.tag-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 8px;
+  padding-left:20px;
+  padding-right:20px;
+  align-items: stretch;
+}
+
+.tag {
+  --s: 5px;
+  display: grid;
+  grid-template-columns: 14px auto;
+  grid-template-rows: 1fr;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  border: 0;
+  padding: 5px;
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--s)) 0,
+    100% var(--s),
+    100% 100%,
+    var(--s) 100%,
+    0 calc(100% - var(--s))
+  );
+  transform-origin: center;
+  transition: transform .3s cubic-bezier(.25, .46, .45, .94);
+}
+
+
+.tag::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  background: url("https://upload.wikimedia.org/wikipedia/commons/e/eb/Codex_icon_filter_(v2.6).svg")
+    center / contain no-repeat;
+}
+
+
+.tag:hover {
+  cursor: pointer;
+  transform: rotate(-3deg);
+}
+
+.tag img {
+  width: 14px;
+  height: 14px;
+}
+
+@media (max-width: 600px) {
+  .grid-container {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card {
+    width: calc(100% - 16px);
+    height: 50px;
+    margin: 0 8px 0 0;
+    padding: 10px;
+    overflow: hidden;
+  }
+
+  .studio-title {
+  }
+
+  .project-label {
+    margin-bottom: 2px;
+    overflow: hidden;
+    font-size: 16px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  
+  .link-icon {top:0px;}
+}
+
 </style>
 </head>
 <body>
@@ -28,14 +126,15 @@
 </nav>
 <p class="content-space"></p>
 <center>
+<div class="tag-container">
 <button class="tag" style="background:white;color:black" onclick="filterCards('white')">My Parts Only</button>
 <button class="tag" style="background:yellow;color:black" onclick="filterCards('yellow')">Screenshots Only</button>
 <button class="tag" style="background:pink;color:black" onclick="filterCards('pink')">Full project</button>
-<button class="tag" style="background:purple;color:white" onclick="filterCards('gif')">GIFs</button>
+<button class="tag" style="background:magenta;color:black" onclick="filterCards('gif')">GIFs</button>
 <button class="tag" style="background:orange" onclick="filterCards('orange')">To Be Added</button>
-<button class="tag" style="background:lightblue;color:black" onclick="filterCards('all')">Show All <span id="card-count"></span></button>
+<button class="tag" style="background:lightblue;color:black" onclick="filterCards('all')"><span>Show All <span id="card-count"></span></span></button>
+</div>
 
-<br><br>
 <div id="tb" class="grid-container"></div>
 </center>
 <script>
@@ -65,12 +164,14 @@ fetch("data.json").then(response=>response.json()).then(data=>{
       if(link){
         const lowerLink=link.toLowerCase();
         let iconUrl="";
-        if(lowerLink.includes("x.com"))iconUrl="https://upload.wikimedia.org/wikipedia/commons/6/6f/Logo_of_Twitter.svg";
+        if(lowerLink.includes("x.com"))iconUrl="https://upload.wikimedia.org/wikipedia/commons/b/b9/Bootstrap_twitter.svg";
         else if(/\.(jpg|jpeg|png|webp)(?:[?#]|$)/i.test(link))iconUrl="https://upload.wikimedia.org/wikipedia/commons/6/6b/Picture_icon_BLACK.svg";
         else if(lowerLink.includes("youtube.com"))iconUrl="https://upload.wikimedia.org/wikipedia/commons/0/09/YouTube_full-color_icon_%282017%29.svg";
+        else if(lowerLink.includes("youtu.be"))iconUrl="https://upload.wikimedia.org/wikipedia/commons/0/09/YouTube_full-color_icon_%282017%29.svg";
         else if(lowerLink.includes("instagram.com"))iconUrl="https://upload.wikimedia.org/wikipedia/commons/e/e7/Instagram_logo_2016.svg";
-        else if(lowerLink.includes("tumblr.com"))iconUrl="https://upload.wikimedia.org/wikipedia/commons/4/43/Tumblr.svg";
+        else if(lowerLink.includes("tumblr.com"))iconUrl="https://upload.wikimedia.org/wikipedia/commons/f/fa/Ionicons_logo-tumblr.svg";
         else if(lowerLink.includes("tba"))iconUrl="https://upload.wikimedia.org/wikipedia/commons/4/4c/Tabler-icons_lock.svg";
+        else if(lowerLink.includes(".gif"))iconUrl="https://upload.wikimedia.org/wikipedia/commons/9/9b/Gif_(CoreUI_Icons_v1.0.0).svg";
         if(iconUrl){
           const icon=document.createElement("div");
           icon.className="link-icon";
