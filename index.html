@@ -40,10 +40,11 @@
 </div>
 
 
-     <div class="container">
+     <div class="container corners" style="padding-bottom:70px;">
 
-  <div class="centered-section">
-    <h2 class="main-title">𖤓 FEATURED WORKS 𖤓 </h2>
+  <div class="centered-section" >
+    <h2 class="main-title">⋆✦ FEATURED WORKS ✦⋆</h2>
+    
     <!--label class="subtitle">Scroll down the playlist to see more</label-->
   </div>
 
@@ -61,12 +62,12 @@
 
   <!-- Right side -->
   <div class="right">
-    <center><label class="subtitle"> ▼ ▼ ▼  Scroll down here to see more ▼ ▼ ▼ </label></center>
+    <div class="subtitle"> ▼ ▼ ▼  Scroll down here to see more ▼ ▼ ▼ </div>
     <div class="grid" id="playlist"></div>
   </div>
 
 </div>
-
+ 
 </div>
 
 
@@ -136,32 +137,22 @@ resetTitle.addEventListener('click', () => {
 </script>
 
 
-         <div class="profile-icon" id="profileIcon"></div>
-         <div class="chat-bubble" id="chatBubble">I'm Sadewoo the Animator <br>Welcome to my website!!
-         </div>
-         
-  <script>
-            const profileIcon = document.getElementById('profileIcon');
-            const chatBubble = document.getElementById('chatBubble');
-           
-            // Toggle chat bubble when profile icon is clicked
-            profileIcon.addEventListener('click', () => {
-              if (chatBubble.style.display === 'none' || chatBubble.style.display === '') {
-                chatBubble.style.display = 'block';
-              } else {
-                chatBubble.style.display = 'none';
-              }
-            });metal
-           // Hide chat bubble when it is clicked
-           chatBubble.addEventListener('click', () => {
-             chatBubble.style.display = 'none'; });
-        </script>
-         
-         
+<div class="chat-bubble" id="chatBubble">
+  <img class="profile-icon" >
+  <span>I'm Sadewoo the Animator<br>Welcome to my website!!</span>
+</div>
+
+<script>
+  const chatBubble = document.getElementById('chatBubble');
+  chatBubble.addEventListener('click', () => {
+    chatBubble.style.display = 'none';
+  });
+</script>
+
 <script>
 const newBoxes = [
   { text: "Animations\nアニメーション\n动画", img: "https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExODZsb2g1enBmYTdyMWlweXpxcDcxazJrcmRoNDNtbWJib283OHU2YiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/3oEduWMXEktRl9ZfRC/giphy.gif", url: "pages/animations/index.html" },
-  { text: "Artworks\nアートワーク\n艺术作品", img: "https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExODZsb2g1enBmYTdyMWlweXpxcDcxazJrcmRoNDNtbWJib283OHU2YiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/3oEduWMXEktRl9ZfRC/giphy.gif", url: "pages/gallery/Artworks_Archive_of_Sadewoo.pdf" }
+  { text: "Artworks\nアートワーク\n艺术作品", img: "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNDd1MXpkb3p6NWplOXhhNGtxNDk3M3M0dnJneGxpMWptcDQ2NnVidiZlcD12MV9naWZzX3JlbGF0ZWQmY3Q9Zw/26BkLNTjevvoREqGs/giphy.gif", url: "pages/gallery/Artworks_Archive_of_Sadewoo.pdf" }
 ];
 
 const container = document.getElementById('boxContainer');
