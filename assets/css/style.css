@@ -61,10 +61,10 @@ h1 {
   justify-content: center;
   align-items: center;
   padding: 8px 12px;
-
-  background-image: url("https://media.istockphoto.com/id/1496376295/nl/video/glitch-tv-static-noise-distorted-signal-problems-error-video-damage-retro-style-80s-vhs-test.jpg?s=170x170&k=20&c=LiWXIxzpGdANI7VIvttwJkV80cd3f9wP5D_d9o5cAec=");
+  background-image: url("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExaDR2ZjI2aHgwOHNkcmI4ZHpydndqeHp6MzNrbmd0dm50bGduOHd1aiZlcD12MV9naWZzX3JlbGF0ZWQmY3Q9Zw/Zo07ZvRizeKZf0tTD3/giphy.gif");
   background-repeat: repeat;
   background-size: auto;
+  background-position: center;
 
   color: white;
   font-weight: bold;
@@ -93,8 +93,8 @@ h1 {
   background: repeating-linear-gradient(
     22deg,
     #fff 0,
-    #000 5px,
-    #fff 100px
+    blue 5px,
+    lightblue 100px
   );
   pointer-events: none;
 
@@ -114,6 +114,11 @@ h1 {
     calc(100% - var(--s) - 0.414 * var(--b)) var(--b),
     var(--b) var(--b)
   );
+}
+
+
+.nav-card:hover {
+  transform: translateY(-2px);
 }
 
 .nav-card:hover::before {
@@ -154,7 +159,44 @@ h1 {
   }
 }
 
+.ornament {
+  position: relative;
+  isolation: isolate;
+  --ornament: #d7bd82;
+}
 
+.ornament::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  z-index: 0;
+  pointer-events: none;
+  border: 1px solid var(--ornament);
+  outline: 1px solid rgb(215 189 130 / 55%);
+  outline-offset: 3px;
+}
+
+.ornament::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle, var(--ornament) 1px, transparent 1.5px)
+      left 4px top 4px / 8px 8px no-repeat,
+    radial-gradient(circle, var(--ornament) 1px, transparent 1.5px)
+      right 4px top 4px / 8px 8px no-repeat,
+    radial-gradient(circle, var(--ornament) 1px, transparent 1.5px)
+      left 4px bottom 4px / 8px 8px no-repeat,
+    radial-gradient(circle, var(--ornament) 1px, transparent 1.5px)
+      right 4px bottom 4px / 8px 8px no-repeat;
+}
+
+.ornament > * {
+  position: relative;
+  z-index: 2;
+}
 
 .container {
   position: relative;
@@ -312,30 +354,22 @@ h1 {
   justify-content: center;
   align-items: center;
   max-width: 1000px;
-  padding: 20px;
+  padding: 20px 20px 0;
   margin: 0 auto;
   text-align: center;
 }
 
-
 .box {
   --b: 4px;
   --s: 20px;
-  
+
+  height: 100px;
   width: 300px;
   aspect-ratio: 1.5;
   display: inline-block;
   position: relative;
   z-index: 0;
   text-decoration: none;
-  
-  clip-path: polygon(
-    0 0, 
-    calc(100% - var(--s)) 0, 100% var(--s), 
-    100% 100%, 
-    var(--s) 100%, 0 calc(100% - var(--s))
-  );
-
   transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   transform-origin: center;
 }
@@ -349,34 +383,47 @@ h1 {
   height: 100%;
   object-fit: cover;
   display: block;
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--s)) 0,
+    100% var(--s),
+    100% 100%,
+    var(--s) 100%,
+    0 calc(100% - var(--s))
+  );
 }
 
-.box:before {
+.box::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: 1;
- background: repeating-linear-gradient(
+  background: repeating-linear-gradient(
     22deg,
-    #fff 0px,
-    #000 5px,
-    #fff 200px
+    pink 0,
+    darkred 5px,
+    pink 200px
   );
   pointer-events: none;
-  
   clip-path: polygon(
-    0 0, calc(100% - var(--s)) 0, 100% var(--s), 100% 100%, var(--s) 100%, 0 calc(100% - var(--s)), 0 0,
-    var(--b) var(--b), 
-    var(--b) calc(100% - var(--s) - 0.414 * var(--b)), 
-    calc(var(--s) + 0.414 * var(--b)) calc(100% - var(--b)), 
-    calc(100% - var(--b)) calc(100% - var(--b)), 
-    calc(100% - var(--b)) calc(var(--s) + 0.414 * var(--b)), 
-    calc(100% - var(--s) - 0.414 * var(--b)) var(--b), 
+    0 0,
+    calc(100% - var(--s)) 0,
+    100% var(--s),
+    100% 100%,
+    var(--s) 100%,
+    0 calc(100% - var(--s)),
+    0 0,
+    var(--b) var(--b),
+    var(--b) calc(100% - var(--s) - 0.414 * var(--b)),
+    calc(var(--s) + 0.414 * var(--b)) calc(100% - var(--b)),
+    calc(100% - var(--b)) calc(100% - var(--b)),
+    calc(100% - var(--b)) calc(var(--s) + 0.414 * var(--b)),
+    calc(100% - var(--s) - 0.414 * var(--b)) var(--b),
     var(--b) var(--b)
   );
 }
 
-.box:hover:before {
+.box:hover::before {
   background: repeating-linear-gradient(
     -45deg,
     #000,
@@ -386,12 +433,14 @@ h1 {
   );
 }
 
+
 .box-text {
   white-space: pre-line;
-text-align:left;
+  text-align: center;
   position: absolute;
-  top: 20px;
-  left: 20px;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
   z-index: 2;
   color: #fff;
   font-family: sans-serif;
@@ -403,10 +452,28 @@ text-align:left;
      2px -2px 0 black,
     -2px  2px 0 black,
      2px  2px 0 black,
-    0   -2px 0 black,
-    0    2px 0 black,
-   -2px  0   0 black,
-    2px  0   0 black;
+     0   -2px 0 black,
+     0    2px 0 black,
+    -2px  0    0 black,
+     2px  0    0 black;
+}
+
+
+
+.box-text::after {
+  content: "";
+  position: absolute;
+  width: 200px;
+  height: 50px;
+  left: 50%;
+  top: calc(100% - 12px);
+  transform: translateX(-50%);
+  background-color: white;
+  -webkit-mask: url("https://upload.wikimedia.org/wikipedia/commons/3/3c/Ornament_from_cover_of_Tales_of_Banks_Peninsula.svg")
+    center / contain no-repeat;
+  mask: url("https://upload.wikimedia.org/wikipedia/commons/3/3c/Ornament_from_cover_of_Tales_of_Banks_Peninsula.svg")
+    center / contain no-repeat;
+  pointer-events: none;
 }
 
 .social-list {
