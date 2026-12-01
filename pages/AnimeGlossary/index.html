@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="../../assets/css/style.css"> 
+    <meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta property="og:title" content="Anime Glossary" />
+    <meta property="og:description" content="by Spikysaurus" />
+    <meta property="og:image" content="https://spikysaurus.github.io/assets/icon.png" />
+
+</head>
+<body>
+
+<nav class="nav-bar">
+ <a href="../../index.html" class="wii">
+  <div class="nav-card">
+         <label>‎HOME</label>
+  </div>
+</a>
+</nav>
+<style>
+	
+#glossary-search {
+	box-sizing: border-box;
+	width: 60%;
+	text-align:center;
+	padding: 10px;
+	margin-bottom: 16px;
+	border:3px solid #0054e3;
+	border-radius:8px;
+	outline:none;
+}
+
+#glossary-search:focus {
+	border:3px solid gold;
+}
+
+.grid-container {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(260px, 320px));
+	justify-content: center;
+	gap: 20px;
+	padding: 12px;
+}
+
+.card-ag {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	min-height: 200px;
+	box-sizing: border-box;
+	padding: 14px;
+	overflow: visible;
+
+	color: #24180c;
+	background:
+	linear-gradient(135deg, rgba(255, 244, 208, 0.96), rgba(207, 166, 102, 0.96));
+	border: 5px ridge #8b5a24;
+	border-radius: 12px;
+	box-shadow:
+	0 5px 12px rgba(0, 0, 0, 0.35),
+	inset 0 0 0 2px #f5d894;
+}
+
+.card-ag::before {
+	position: absolute;
+	inset: 7px;
+	border: 1px solid rgba(101, 59, 20, 0.6);
+	border-radius: 6px;
+	content: "";
+	pointer-events: none;
+}
+
+.card-ag h3 {
+	position: relative;
+	margin: 0 0 12px;
+	padding: 8px;
+
+	font-family: Georgia, "Times New Roman", serif;
+	font-size: 19px;
+	line-height: 1.2;
+	overflow-wrap: anywhere;
+
+	background: linear-gradient(#f7e4b2, #d7ad67);
+	border: 2px solid #80501e;
+	box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.7);
+}
+
+.card-ag {
+	position: relative;
+	isolation: isolate;
+}
+
+.card-ag > :not(.ripple) {
+	z-index: 1;
+}
+
+.card-ag[hidden] {
+	display: none !important;
+}
+
+.ripple {
+	position: absolute;
+	z-index: 0;
+	width: 24px;
+	height: 24px;
+	border: 3px solid rgba(255, 255, 255, 0.95);
+	border-radius: 50%;
+	background: rgba(0, 180, 255, 0.55);
+	box-shadow: 0 0 16px rgba(0, 180, 255, 0.8);
+	pointer-events: none;
+	transform: scale(0);
+	animation: ripple-effect 800ms ease-out forwards;
+}
+
+@keyframes ripple-effect {
+  to {
+    transform: scale(24);
+    opacity: 0;
+  }
+}
+
+.num-box {
+	position: absolute;
+	z-index: 1;
+	top: -15px;
+	left: 50%;
+	transform: translateX(-50%);
+
+	display: grid;
+	place-items: center;
+	width: 30px;
+	height: 20px;
+	margin: 0;
+
+	font-weight: bold;
+	border: 2px solid #80501e;
+	border-radius: 50% 50% 0% 0%;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+.reference-btn {
+	position: absolute;
+	z-index: 1;
+	top: -15px;
+	right: 0px;
+	transform: translateX(-50%);
+
+	place-items: center;
+	width: auto;
+	height: 23px;
+	margin: 0;
+
+	font-weight: bold;
+	border: 2px solid #80501e;
+	padding:3px;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+	cursor:pointer;
+}
+.copy-btn {
+	min-height: 95px;
+	margin: 0 0 12px;
+	padding: 12px;
+
+	color: #211407;
+	background: linear-gradient(135deg, #f6e5bd, #dfc38d);
+	border: 3px double #80501e;
+	cursor: pointer;
+	font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+	font-size: 30px;
+	overflow-wrap: anywhere;
+}
+
+.card-ag p {
+	flex: 1;
+	margin: 0;
+	padding: 12px;
+
+	background: rgba(255, 249, 231, 0.88);
+	border: 1px solid #987347;
+	font-size: 14px;
+	line-height: 1.5;
+}
+
+.card-ag a {
+	align-self: flex-end;
+	margin-top: 10px;
+	color: #4d2d0c;
+	font-weight: bold;
+}
+
+.copy-btn:hover {
+	filter: brightness(0.5);
+}
+
+@media (max-width: 480px) {
+  .grid-container {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .card-ag {
+    min-height: 350px;
+  }
+}
+
+</style>
+
+<div class="container corners">
+	<div class="centered-section" >
+		<h2 class="main-title">⋆✦ Anime Glossary ✦⋆</h2>
+		<label style="color:white;">Click the japanese text to copy it to clipboard</label>
+		<br><br>
+			<div id="search">
+				<input
+				id="glossary-search"
+				type="search"
+				placeholder="Search ..."
+				aria-label="Search glossary by title or description"
+				>
+			</div>
+		<div id="grid" class="grid-container"></div>
+	</div>
+</div>
+<script>
+function getTypeColor(type) {
+  switch (type) {
+    case "SpecialTechnique": return "lightgray";
+    case "CameraWork": return "violet";
+    case "EditingComp": return "lightblue";
+    case "ProductionWorkflow": return "yellow";
+    case "AnimDraw": return "pink";
+    case "ConteTS": return "lightgreen";
+    default: return "transparent";
+  }
+}
+
+const grid = document.getElementById("grid");
+const searchInput = document.getElementById("glossary-search");
+const cards = [];
+
+fetch("https://raw.githubusercontent.com/traditionalanimatorindonesia/Anime-Glossary/refs/heads/main/AnimeGlossary.json")
+  .then(response => {
+    if (!response.ok) throw new Error("Could not load the glossary.");
+    return response.json();
+  })
+  .then(data => {
+    let numb = 0;
+
+    for (const [romaji, val] of Object.entries(data)) {
+      numb++;
+
+      const card = document.createElement("div");
+      card.className = "card-ag";
+
+      const numBox = document.createElement("span");
+      numBox.className = "num-box";
+      numBox.style.backgroundColor = getTypeColor(val.type);
+      numBox.textContent = numb;
+
+      const title = document.createElement("h3");
+      title.textContent = romaji;
+
+      const jpButton = document.createElement("button");
+      jpButton.className = "copy-btn";
+      jpButton.textContent = val.jp;
+
+      jpButton.addEventListener("click", event => {
+        navigator.clipboard.writeText(val.jp);
+
+        const rect = card.getBoundingClientRect();
+        const ripple = document.createElement("span");
+        ripple.className = "ripple";
+        ripple.style.left = `${event.clientX - rect.left - 10}px`;
+        ripple.style.top = `${event.clientY - rect.top - 10}px`;
+        card.appendChild(ripple);
+        ripple.addEventListener("animationend", () => ripple.remove());
+      });
+
+      const desc = document.createElement("p");
+      desc.textContent = val.desc;
+
+      card.append(numBox, title, jpButton, desc);
+
+      if (val.link) {
+        const link = document.createElement("button");
+        link.type = "button";
+        link.className = "reference-btn";
+        link.textContent = "Reference";
+        link.addEventListener("click", () => {
+          window.open(val.link, "_blank", "noopener,noreferrer");
+        });
+        card.appendChild(link);
+      }
+
+      grid.appendChild(card);
+
+cards.push({
+  element: card,
+  searchText: `${romaji} ${val.jp ?? ""} ${val.desc ?? ""}`.toLowerCase()
+});
+
+    }
+
+searchInput.addEventListener("input", () => {
+  const query = searchInput.value.trim().toLowerCase();
+
+  for (const item of cards) {
+    item.element.hidden = !item.searchText.includes(query);
+  }
+});
+
+
+
+  })
+  .catch(error => {
+    grid.textContent = error.message;
+  });
+
+</script>
+
+
+<footer class="footer">
+  <div class="footer-container">
+    <strong style="color:white;">Sources :</strong>
+    <ul class="footer-links">
+      <li><a target="_blank" href="https://www.youtube.com/playlist?list=PL4dSARM_jX8JfRfuwPWPvv2cjRr-lVDup">Masaaki Iwane : Anime Terms</a></li>
+      <li><a target="_blank" href="https://www.youtube.com/watch?v=Q7mq-ZwtxVw">Dong Chang : Anime Terms</a></li>
+      <li><a target="_blank" href="https://www.youtube.com/playlist?list=PLcK5CzaVPK2lOvbPWL8oK8eY0PMOsKqWO">Dong Chang : Anime Timesheets & Camerawork</a></li>
+      <li><a target="_blank" href="https://gyakusan--enshutsu-site.translate.goog/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%B7%E3%83%BC%E3%83%88%E8%89%B2%E3%80%85/?_x_tr_sl=ja&_x_tr_tl=en&_x_tr_hl=en&_x_tr_pto=wapp">gyakusan-enshutsu.site</a></li>
+      <li><a target="_blank" href="https://listeningside-net.translate.goog/a_side00.html?_x_tr_sl=ja&_x_tr_tl=en&_x_tr_hl=en&_x_tr_pto=wapp&_x_tr_sch=http">listeningside.net</a></li>
+      <li><a target="_blank" href="https://drive.google.com/file/d/1yB2U-OONyAHhFnWsNJhU-R-5-t26YwlY/view">Satsuma! Filming Fundamentals For Animators</a></li>
+      <li><a target="_blank" href="https://animego.erosakuga.com/benkyou/#:~:text=Introduction">Anime GO</a></li>
+    </ul>
+  </div>
+</footer>
+
+<style>
+.footer {
+  background: transparent;
+  color: black;
+  padding: 20px;
+  text-align: center;
+}
+.footer-container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+.footer-links {
+	
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+.footer-links li {
+  margin: 0;
+}
+.footer-links a {
+border:1px gray solid;
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 14px;
+  color: #222; /* dark text for contrast */
+  transition: transform 0.2s ease;
+}
+.footer-links a:hover {
+  transform: scale(1.05);
+}
+@media (max-width: 600px) {
+  .footer-links {
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+}
+</style>
+
+<script>
+function randomSoftColor() {
+  const r = Math.floor(Math.random() * 76) + 180; // 180–255
+  const g = Math.floor(Math.random() * 76) + 180;
+  const b = Math.floor(Math.random() * 76) + 180;
+  return `rgb(${r}, ${g}, ${b})`;
+}
+
+document.querySelectorAll('.footer-links a').forEach(link => {
+  link.style.backgroundColor = randomSoftColor();
+});
+</script>
+
+</body>
+<script src="../../assets/js/starfield.js"></script>
+</html>
+
+
