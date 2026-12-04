@@ -178,7 +178,12 @@ fetch("data.json").then(response=>response.json()).then(data=>{
           card.appendChild(icon);
         }
       }
-      card.addEventListener("click",()=>window.open(link,"_blank"));
+		card.addEventListener("click", () =>
+		  link && (/\.html?$/i.test(new URL(link, location.href).pathname)
+			? location.href = link
+			: window.open(link, "_blank"))
+		);
+
       container.appendChild(card);
       allCards.push(card);
     }

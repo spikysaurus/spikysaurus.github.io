@@ -41,11 +41,12 @@ h1 {
 }
 .nav-bar {
   display: grid;
-  grid-template-columns: repeat(4, 160px);
+  grid-template-columns: repeat(auto-fit, 160px);
   justify-content: center;
   gap: 10px;
   padding: 30px 12px 0;
 }
+
 .nav-bar:has(> .wii:only-child) {
   display: flex;
   justify-content: center;
@@ -151,12 +152,6 @@ h1 {
 
 .nav-card:hover {
   transform: rotate(-3deg);
-}
-
-@media (max-width: 680px) {
-  .nav-bar {
-    grid-template-columns: repeat(2, 160px);
-  }
 }
 
 .ornament {

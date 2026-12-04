@@ -1,0 +1,33 @@
+.instagram-grid {
+  display: grid;
+  grid-auto-flow: row;
+  gap: 12px;
+}
+
+.instagram-grid > div {
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+}
+
+.instagram-grid blockquote {
+  box-sizing: border-box;
+  width: 100% !important;
+  max-width: 700px !important;
+  min-width: 0 !important;
+  margin: 0 auto !important;
+}
+
+.instagram-grid iframe {
+  width: 700px !important;
+  max-width: 100% !important;
+}
+
+@media (max-width: 600px) {
+  .instagram-grid > div,
+  .instagram-grid blockquote,
+  .instagram-grid iframe {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
