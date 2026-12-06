@@ -1,32 +1,35 @@
-const grid = document.querySelector("#instagram-grid");
+const grid=document.querySelector("#instagram-grid");
+if(grid)JSON.parse(grid.dataset.posts||"[]").forEach(({title="Instagram post",post,image})=>{
+  const card=document.createElement("article");
+  card.className="instagram-card";
 
-if (grid) {
-  const posts = (grid.dataset.posts || "")
-    .split(",")
-    .map(url => url.trim())
-    .filter(Boolean);
+  const header=document.createElement("div");
+  header.className="instagram-card__header";
 
-  posts.forEach(url => {
-    const wrapper = document.createElement("div");
-    const post = document.createElement("blockquote");
+  const label=document.createElement("span");
+  label.className="instagram-card__label";
+  label.textContent=title;
 
-    post.className = "instagram-media";
-    post.dataset.instgrmPermalink = url;
-    post.dataset.instgrmVersion = "14";
+  const avatar=document.createElement("img");
+  avatar.className="instagram-card__avatar";
+  avatar.src="https://upload.wikimedia.org/wikipedia/commons/9/95/Instagram_logo_2022.svg";
+  avatar.alt="Instagram";
 
-    wrapper.append(post);
-    grid.append(wrapper);
-  });
+  header.append(label,avatar);
 
-  const instagramScript = document.createElement("script");
-  instagramScript.src = "https://www.instagram.com/embed.js";
-  instagramScript.async = true;
-  document.body.append(instagramScript);
+  const previewLink=document.createElement("a");
+  previewLink.className="instagram-card__preview-link";
+  previewLink.href=post;
+  previewLink.target="_blank";
+  previewLink.rel="noopener noreferrer";
+  previewLink.setAttribute("aria-label",`Open ${title} on Instagram`);
 
-  new MutationObserver(() => {
-    grid.querySelectorAll("iframe").forEach(iframe => {
-      iframe.style.setProperty("width", "700px", "important");
-      iframe.style.setProperty("max-width", "100%", "important");
-    });
-  }).observe(grid, { childList: true, subtree: true });
-}
+  const preview=document.createElement(image?"img":"div");
+  preview.className=image?"instagram-card__image":"instagram-card__placeholder";
+  if(image){preview.src=image;preview.alt=`Preview of ${title}`;preview.loading="lazy"}
+  else preview.textContent="Post preview";
+
+  previewLink.append(preview);
+  card.append(header,previewLink);
+  grid.append(card);
+});
