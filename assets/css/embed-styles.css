@@ -1,17 +1,10 @@
 .instagram-grid{display:grid;grid-template-columns:repeat(3,minmax(0,420px));justify-content:center;gap:16px;max-width:1300px;margin-inline:auto}
 @media(max-width:900px){.instagram-grid{grid-template-columns:repeat(2,minmax(0,420px))}}
 @media(max-width:640px){.instagram-grid{grid-template-columns:minmax(0,420px)}}
-.instagram-card{width:100%;overflow:hidden;border:0px solid #dbdbdb;border-radius:12px;background:#fff;color:#262626;font:14px/1.4 system-ui,sans-serif}
-.instagram-card__header{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  padding:12px;
-  background:linear-gradient(120deg,#d4af37 0%,#fff 50%,#d4af37 100%);
-}
+.instagram-card{width:100%;overflow:hidden;border:0 solid #dbdbdb;border-radius:12px;background:#fff;color:#262626;font:14px/1.4 system-ui,sans-serif}
+.instagram-card__header{position:relative;display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:12px;background:linear-gradient(120deg,#d4af37 0%,#fff 50%,#d4af37 100%)}
 .instagram-card__avatar{width:24px;height:24px;object-fit:contain}
-.instagram-card__label{font-weight:600}
+.instagram-card__label{position:absolute;left:50%;transform:translateX(-50%);font-weight:600;text-align:center}
 .instagram-card__image,.instagram-card__placeholder{display:grid;width:100%;aspect-ratio:1}
 .instagram-card__image{object-fit:cover}
 .instagram-card__placeholder{place-items:center;background:#f3f3f3;color:#777}
@@ -25,4 +18,3 @@
 .instagram-card__preview-link::before{z-index:1;inset:calc(50% - 24px);background:#fff;-webkit-mask:url("https://upload.wikimedia.org/wikipedia/commons/6/64/Play_-_The_Noun_Project.svg") center/contain no-repeat;mask:url("https://upload.wikimedia.org/wikipedia/commons/6/64/Play_-_The_Noun_Project.svg") center/contain no-repeat}
 .instagram-card__preview-link::after{background:#0006}
 .instagram-card__preview-link:hover::before,.instagram-card__preview-link:hover::after,.instagram-card__preview-link:focus-visible::before,.instagram-card__preview-link:focus-visible::after{opacity:1}
-
