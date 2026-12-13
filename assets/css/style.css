@@ -13,8 +13,6 @@ body {
 */
 overflow-x:hidden;width:100%;margin:0;
 font-family: "Roboto Condensed", sans-serif;
-	margin-bottom:50px;
-
 }
 
 body {
@@ -62,7 +60,7 @@ h1 {
   justify-content: center;
   align-items: center;
   padding: 8px 12px;
-  background: radial-gradient(circle, blue, darkblue 80%) no-repeat;
+  background: radial-gradient(circle, darkblue , #00006a 80%) no-repeat;
 
   background-repeat: repeat;
   background-size: cover;
@@ -141,15 +139,16 @@ h1 {
   color: white;
   cursor: pointer;
   text-shadow:
-    -2px -2px 0 gray,
-     2px -2px 0 black,
-    -2px  2px 0 black,
-     2px  2px 0 black,
-     0   -2px 0 black,
-     0    2px 0 black,
-    -2px  0   0 black,
-     2px  0   0 black;
+    -1px -1px 0 gray,
+     1px -1px 0 black,
+    -1px  1px 0 black,
+     1px  1px 0 black,
+     0   -1px 0 black,
+     0    1px 0 black,
+    -1px  0   0 black,
+     1px  0   0 black;
 }
+
 
 .nav-card:hover {
   transform: rotate(-3deg);
@@ -202,7 +201,7 @@ h1 {
   max-width: 1200px;
   margin: 15px auto;
   padding: 20px;
-  background: linear-gradient(0deg, black, darkblue 80%) no-repeat;
+  background: linear-gradient(0deg, #00006a, darkblue 80%) no-repeat;
 	border: 3px solid;
 	border-image: repeating-linear-gradient(
 	45deg,
@@ -234,6 +233,7 @@ h1 {
 .centered-section {
   flex: 1 1 100%;
   text-align: center;
+  color:white;
 }
 
 .main-title {
@@ -242,16 +242,15 @@ h1 {
   font-size: 28px;
   font-weight: bold;
   margin: 0;
-  color: white;
   text-shadow:
-    -2px -2px 0 gray,
-     2px -2px 0 black,
-    -2px  2px 0 black,
-     2px  2px 0 black,
-     0   -2px 0 black,
-     0    2px 0 black,
-    -2px  0   0 black,
-     2px  0   0 black;
+    -1px -1px 0 gray,
+     1px -1px 0 black,
+    -1px  1px 0 black,
+     1px  1px 0 black,
+     0   -1px 0 black,
+     0    1px 0 black,
+    -1px  0   0 black,
+     1px  0   0 black;
 }
 
 
@@ -303,6 +302,10 @@ h1 {
 }
 
 .card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
   padding: 10px;
   cursor: pointer;
   background-color: rgba(0, 0, 0, 0.5);
@@ -312,17 +315,20 @@ h1 {
   background: darkblue;
 }
 
+.overlay-title {
+  order: 1;
+  font-size: 14px;
+  font-weight: bold;
+  color: white;
+}
 
 .overlay-genre {
+  order: 2;
   font-size: 12px;
   color: yellow;
 }
 
-.overlay-title {
-  font-size: 14px;
-  font-weight: bold;
-  color:white;
-}
+
 
 @media (max-width: 768px) {
   .container {
@@ -451,33 +457,15 @@ h1 {
   font-size: 24px;
   letter-spacing: 0.5px;
   text-shadow:
-    -2px -2px 0 gray,
-     2px -2px 0 black,
-    -2px  2px 0 black,
-     2px  2px 0 black,
-     0   -2px 0 black,
-     0    2px 0 black,
-    -2px  0    0 black,
-     2px  0    0 black;
+    -1px -1px 0 gray,
+     1px -1px 0 black,
+    -1px  1px 0 black,
+     1px  1px 0 black,
+     0   -1px 0 black,
+     0    1px 0 black,
+    -1px  0   0 black,
+     1px  0   0 black;
 }
-
-/*
-.box-text::after {
-  content: "";
-  position: absolute;
-  width: 200px;
-  height: 50px;
-  left: 50%;
-  top: calc(100% - 12px);
-  transform: translateX(-50%);
-  background-color: white;
-  -webkit-mask: url("https://upload.wikimedia.org/wikipedia/commons/3/3c/Ornament_from_cover_of_Tales_of_Banks_Peninsula.svg")
-    center / contain no-repeat;
-  mask: url("https://upload.wikimedia.org/wikipedia/commons/3/3c/Ornament_from_cover_of_Tales_of_Banks_Peninsula.svg")
-    center / contain no-repeat;
-  pointer-events: none;
-}
-*/
 
 .social-list {
 	display: flex;
@@ -663,3 +651,15 @@ justify-content: center;
 		padding: 10px;
 	}
 }
+
+footer {
+  box-sizing: border-box;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  color: silver;
+  text-align: center;
+  background: black;
+  padding: 10px;
+}
+;}
