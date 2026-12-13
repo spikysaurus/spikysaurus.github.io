@@ -62,9 +62,10 @@ h1 {
   justify-content: center;
   align-items: center;
   padding: 8px 12px;
-  background-image: url("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExaDR2ZjI2aHgwOHNkcmI4ZHpydndqeHp6MzNrbmd0dm50bGduOHd1aiZlcD12MV9naWZzX3JlbGF0ZWQmY3Q9Zw/Zo07ZvRizeKZf0tTD3/giphy.gif");
+  background: radial-gradient(circle, blue, darkblue 80%) no-repeat;
+
   background-repeat: repeat;
-  background-size: auto;
+  background-size: cover;
   background-position: center;
 
   color: white;
@@ -93,9 +94,9 @@ h1 {
   z-index: 1;
   background: repeating-linear-gradient(
     22deg,
-    #fff 0,
-    blue 5px,
-    lightblue 100px
+    darkblue 0,
+    blue 50px,
+    darkblue 100px
   );
   pointer-events: none;
 
@@ -202,7 +203,14 @@ h1 {
   margin: 15px auto;
   padding: 20px;
   background: linear-gradient(0deg, black, darkblue 80%) no-repeat;
-  border: 3px solid #0054e3;
+	border: 3px solid;
+	border-image: repeating-linear-gradient(
+	45deg,
+	darkblue 0,
+	blue 50px,
+	darkblue 300px
+	) 1;
+
   border-radius: 8px;
   box-shadow: 0 0 0 1px #003399;
   isolation: isolate;
@@ -359,7 +367,7 @@ h1 {
   --s: 20px;
 
   height: 100px;
-  width: 300px;
+  width: 330px;
   aspect-ratio: 1.5;
   display: inline-block;
   position: relative;
@@ -396,7 +404,7 @@ h1 {
   background: repeating-linear-gradient(
     22deg,
     pink 0,
-    darkred 5px,
+    darkred 50px,
     pink 200px
   );
   pointer-events: none;
@@ -433,7 +441,7 @@ h1 {
   white-space: pre-line;
   text-align: center;
   position: absolute;
-  top: 40%;
+  top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
   z-index: 2;
@@ -453,8 +461,7 @@ h1 {
      2px  0    0 black;
 }
 
-
-
+/*
 .box-text::after {
   content: "";
   position: absolute;
@@ -470,6 +477,7 @@ h1 {
     center / contain no-repeat;
   pointer-events: none;
 }
+*/
 
 .social-list {
 	display: flex;
