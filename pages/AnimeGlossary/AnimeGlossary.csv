@@ -1,0 +1,99 @@
+romaji,jp,desc,link,type
+wakame kage,​ワカメ影,wakame shadows / seaweed shadows,https://www.sakugabooru.com/wiki/show?title=wakame_shadows,SpecialTechnique
+impact frames,​ショックコマ,shock frames / impact frames,https://www.sakugabooru.com/wiki/show?title=impact_frames,SpecialTechnique
+kantoku,​監督,​director,https://blog.sakugabooru.com/glossary/series-director/,ProductionWorkflow
+sou sakuga kantoku,総作画監督,​senior animation director,https://blog.sakugabooru.com/glossary/chief-animation-director/,ProductionWorkflow
+sakuga kantoku,作画監督,​animation director,https://blog.sakugabooru.com/glossary/animation-direction/,ProductionWorkflow
+enshutsu,演出,​episode director,https://blog.sakugabooru.com/glossary/episode-direction/,ProductionWorkflow
+e-konte,絵コンテ,​storyboard,https://sakuga.fandom.com/wiki/E-konte,ProductionWorkflow
+settei,設定,"concept art, production sketches, character model sheets and other related drawings.",https://www.sakugabooru.com/wiki/show?title=settei,ProductionWorkflow
+"(sakuga,douga.shiage) chuuijikou",(作画、動画、仕上げ)注意事項,"instruction notes for keyframe, in-between and painting",,ProductionWorkflow
+genga,​原画,keyframe,https://www.sakugabooru.com/wiki/show?title=genga,ProductionWorkflow
+daiichigenga ​(​or ​ichigen)​ / reiauto (layout) / rafu gen,​第一原画 / 一原 / レイアウト (LO) / ラフ原,primary genga (background layout + rough keyframes),https://www.youtube.com/watch?v=QFIrwk5aBHA,ProductionWorkflow
+dainigenga ​(​or ​nigen)​,​第二原画 /二原,secondary genga (cleaned keyframes),https://www.youtube.com/watch?v=Qg-eJ0yOfK8,ProductionWorkflow
+douga,​動画,clean-up and in-between,https://listeningside-net.translate.goog/a_side06.html?_x_tr_sl=ja&_x_tr_tl=en&_x_tr_hl=en&_x_tr_pto=wapp&_x_tr_sch=http,ProductionWorkflow
+douga kensa,動画検査,clean-up and in-between supervisor,,ProductionWorkflow
+douga chekku,動画チェック,douga check,https://www.youtube.com/watch?v=tt9ZzWMW1TQ,ProductionWorkflow
+nakawari,中割り,in-between,https://www.youtube.com/watch?v=74WDPfY1Rds,ProductionWorkflow
+gousei,合成,"compositing,​assembly",https://www.youtube.com/watch?v=yiajfHBjGJE,ProductionWorkflow
+riteiku,リテイク/R,retake,,ProductionWorkflow
+sankou /san,参考/参,reference,,ProductionWorkflow
+taimu shiito(shiito),タイムシート(シート),time sheet,https://listeningside-net.translate.goog/a_side03.html?_x_tr_sl=ja&_x_tr_tl=en&_x_tr_hl=en&_x_tr_pto=wapp&_x_tr_sch=http,ConteTS
+katto,CUT / カット,shot,,ConteTS
+action,A.C,​Notation in conte for same character action but animated in separate cuts,https://www.youtube.com/watch?v=Ilqxw3ukmbI,ConteTS
+sound effect,SE,sound effect,https://www.youtube.com/watch?v=YZrukQLqMEo,ConteTS
+gyaku shiito,逆シート,​reverse frame sequence,,ConteTS
+ripiito,​リピート / Re​,(repeat) animation loop on the timesheet,https://gyakusan-enshutsu.site/%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%B7%E3%83%BC%E3%83%88%E8%89%B2%E3%80%85/#:~:text=%E9%80%86%E3%82%B7%E3%83%BC%E3%83%88,ConteTS
+tome,止め​/​止メ,​a cel that remains still,,ConteTS
+seru,セル,cel,,AnimDraw
+shiage,仕上げ,coloring of a cel,https://www.youtube.com/watch?v=-_6-IM2jAFA,AnimDraw
+koma,コマ,​a frame,,AnimDraw
+bukku,BOOK,detached element from the background on a different cel,https://sakuga.fandom.com/wiki/Cel,AnimDraw
+katto bukuro,カット袋,cut envelope,https://www.youtube.com/watch?v=1i-q7V6_1AE,AnimDraw
+sen,線,line,,AnimDraw
+kumisen,組線/くみ線/クミ線,line drawn in color indicating the contact areas between different cels or different parts of a same cel (for gousei),https://www.youtube.com/watch?v=uDQNIrnPdWk,AnimDraw
+background,​BG,background,https://www.youtube.com/watch?v=huNP6dntQDU,AnimDraw
+BG kumi,​BG組,"line drawn in red indicating the contact areas between the animation and the background, which must be respected by the animator and the background artist",https://www.youtube.com/watch?v=uDQNIrnPdWk,AnimDraw
+bukku kumi,​BOOK組,"line drawn in red indicating the contact areas between theanimation and detached background elements, which must be respected by the animator and the background artist",,AnimDraw
+jissen,実線,black line (outline of a character),,AnimDraw
+rinkaku,輪郭,outline,,AnimDraw
+iro toresu,色トレス,color trace (colored outline of an animation drawing),https://youtu.be/tjRxAIlSipE?list=PLM7JfDxsOUOEiA6X6nlN8Ea8X2yXA8HR7&t=68,AnimDraw
+hikari,光,light,,AnimDraw
+hairaito,Hi / ハイライト,highlight,,AnimDraw
+kage,影/カゲ,shadow,,AnimDraw
+uranuri,裏塗り,colored in shadow sections and instructions for the colorist to use as painting directions,,AnimDraw
+nuki,抜き/ヌキ,indication on the uranuri of an area which must be left blank,,AnimDraw
+seru bare / seru bare chuui,セルばれ / セルバレ,cut off frame/border,,AnimDraw
+gousei denpyou,合成伝票,gousei chart,http://listeningside.net/a_side02.html#:~:text=%E5%90%88%E6%88%90%E4%BC%9D%E7%A5%A8%E3%81%AE%E6%9B%B8%E3%81%8D%E6%96%B9,AnimDraw
+shuusei,修正/修,correction,,AnimDraw
+kabuse,かぶせ/カブセ,to cover a part of the drawing,,AnimDraw
+dou tore,同トレ/同トレス,trace the exact same lines,,AnimDraw
+dou tore bure,同トレブレ/同トレスブレ,trace the same lines slightly offset in order to add a shaking effect during the animation,,AnimDraw
+bure,ブレ/ぶれ,shake effect different/bigger than the “dou tore bure”. It’s not justabout tracing the same lines but consider the shape and the position/movement of the shake.,,AnimDraw
+hoka,他,“other” refer to other cel or other part of a drawing,,AnimDraw
+kuchi paku,口パク/クチパク,lipsync,https://www.youtube.com/watch?v=EDLi4CXiHv4,AnimDraw
+toji kuchi,閉じ口/トジ口,closed mouth,http://listeningside.net/a_side07.html#:~:text=%E4%B8%8A%E3%81%AE%E6%AD%AF,AnimDraw
+naka kuchi,中口/ナカ口,middle mouth,http://listeningside.net/a_side07.html#:~:text=%E4%B8%8A%E3%81%AE%E6%AD%AF,AnimDraw
+aki kuchi,開き口/アキ口,opened mouth,http://listeningside.net/a_side07.html#:~:text=%E4%B8%8A%E3%81%AE%E6%AD%AF,AnimDraw
+nakawari kuchi,​中割り口,normal in-between of a mouth,http://listeningside.net/a_side07.html#:~:text=%E4%B8%8A%E3%81%AE%E6%AD%AF,AnimDraw
+ha kuchi,歯口,a type of “toji kuchi” which only the teeth of a character is exposed,http://listeningside.net/a_side07.html#:~:text=%E3%81%9F%E3%81%A0%E3%81%97,AnimDraw
+serifu,セリフ,dialogue,http://listeningside.net/a_side07.html#:~:text=%E5%8F%A3%E3%83%91%E3%82%AF%E3%81%AE%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%B7%E3%83%BC%E3%83%88%E3%81%AE%E3%81%A4%E3%81%91%E6%96%B9%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6,AnimDraw
+me pachi,目パチ,eye blink,http://listeningside.net/a_side07.html,AnimDraw
+aki me,開き目 / アキ目,opened eyes,http://listeningside.net/a_side07.html,AnimDraw
+naka me,中目 / ナカ目,middle eyes,http://listeningside.net/a_side07.html,AnimDraw
+toji me,閉じ目 / トジ目,closed eyes,http://listeningside.net/a_side07.html,AnimDraw
+naka serifu,中セリフ,mouth movement during a in-between motion,http://listeningside.net/a_side07.html#:~:text=%E4%B8%AD%E7%9B%AE%E3%83%91%E3%83%81,AnimDraw
+naka me pachi,中目パチ​,eyes movement during a in-between motion,http://listeningside.net/a_side07.html#:~:text=%E4%B8%AD%E7%9B%AE%E3%83%91%E3%83%81,AnimDraw
+naka nabiki,中なびき,in-between to follow the movement of the subject (for example clothes or hair). Do not in-between directly in the middle or it will break the motion,,AnimDraw
+randamu wari,ランダム割,​in-between which does not follow the motion linearly.Randomize the positon,,AnimDraw
+tappu ana,タップ穴,​peg holes,http://www.nekomataya.info/tools/psAxe/images/punchGuide/peg.png,AnimDraw
+tsume shiji,ツメ指示,​animation timing chart,,AnimDraw
+burashi,​ブラシ,(brush) special brush texture lines on a separate cel,,AnimDraw
+2 gou kage,​2号カゲ/2号影,secondary shadow (indication for colorists),,AnimDraw
+burakku,BL,​(black)​​area to be filled in black (indication for colorists),https://www.youtube.com/watch?v=z_vZAzynB-A,AnimDraw
+iro TP,色T.P,color lines (on the douga) that will be colored during the shiage​​(indication for colorists),,AnimDraw
+buraa,ブラー,(blur) a smear effect,,AnimDraw
+awase,合わせ/あわせ,"to match something (for example, match A cel, match the model sheet etc)",,AnimDraw
+tacchi,タッチ,"(touch) rendering detail lines on a drawing, such as : cheek lines, scars/scratches/dirt , etc..",https://www.japanesewithanime.com/2020/03/blushing-lines.html,AnimDraw
+nijuusen,二重線,​an outline with a double thickness (used in some series),https://www.sakugabooru.com/post/show/24639,AnimDraw
+ura toresu,裏トレス/うらトレス,​a frame (indicated by the keyframe artist) which must be flipped (vertically or horizontally) from another one,https://www.youtube.com/watch?v=Kbhdj_UheO0,AnimDraw
+slide,SL,notation for Layer Tweening,https://youtu.be/cob2P5UJ5B4?t=523,AnimDraw
+fix,FIX,​Camera that is still / not moving,https://www.youtube.com/watch?v=421ygTSdsog,CameraWork
+follow,Follow,"Background is moving , ​Camera is following character",https://www.youtube.com/watch?v=Izbcfnz1NcI,CameraWork
+yoko PAN,横PAN,Camera horizontal panorama movement,https://www.youtube.com/watch?v=z0dgPR8-xig,CameraWork
+tate PAN,縦PAN,Camera vertical panorama movement,https://www.youtube.com/watch?v=z0dgPR8-xig,CameraWork
+track up,TU,Camera Zoom in,https://www.youtube.com/watch?v=dS15gmrgb5c,CameraWork
+track back,TB,Camera Zoom Out,https://www.youtube.com/watch?v=dS15gmrgb5c,CameraWork
+bank cut,BANK,​reuse of cut / cel / background that already been used in different scene,https://www.youtube.com/watch?v=Yc0Q6hJg3SQ,EditingComp
+duplicate negative,DN,same like BANK but using film negatives​,https://www.youtube.com/watch?v=SKjC7xrOCrE,EditingComp
+touka kou,透過光/T光,​glow effect (indication for compositing),https://shinobicreative.com/en/blogs/animator-guidance-blogs/what-is-t-lightt%E5%85%89-effects-understanding-t-light-effects-in-japanese-animation,EditingComp
+daburashi,ダブラシ/Wラシ/WXP/WEXP,shadow effect on the background (indication for compositing),https://x.com/info_nekomataya/status/1119943732395003904,EditingComp
+masuku,マスク,(mask) mask for the compositing,https://www.youtube.com/watch?v=PhAGzjsVUGk,EditingComp
+diffusion,DF,​diffusion effect,https://www.youtube.com/watch?v=FtwsW1AJndY,EditingComp
+iris in,アイリスイン,​iris in,https://www.youtube.com/watch?v=H_lTW2xxalk,EditingComp
+iris out,アイリスアウト,​iris out,https://www.youtube.com/watch?v=H_lTW2xxalk,EditingComp
+fade in,F.I,transition from black,https://media1.tenor.com/m/TJGN2O9YJ8cAAAAd/xenoverse-xenoversegoku.gif,EditingComp
+fade out,F.O,​transition to black,https://media1.tenor.com/m/YqJGsh4AcSUAAAAC/goodbye-disappear.gif,EditingComp
+white in,W.I,​transition from white,https://www.youtube.com/watch?v=VrmpEnNMt1Q,EditingComp
+white out,W.O,​transition to white,https://www.youtube.com/watch?v=VrmpEnNMt1Q,EditingComp
+overlay,中OL,​overlay,https://www.youtube.com/watch?v=r4wkoUqTIIM,EditingComp

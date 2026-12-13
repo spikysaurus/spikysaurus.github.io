@@ -1,0 +1,88 @@
+
+@media print {
+  #glossary-search,
+  .reference-btn,
+  .nav-bar,
+  .footer,
+  .main-title,
+  .main-subtitle {
+    display: none !important;}
+    
+ .grid-container {
+  display: block;
+  padding: 0px;
+}
+
+.container{ padding :0px; border:none; margin:0px;border-radius:0px;}
+
+
+.card-ag {
+  display: grid;
+  grid-template-columns: 50px minmax(140px, 1fr) minmax(100px, 180px) minmax(200px, 3fr) auto;
+  align-items: stretch;
+  gap: 0;
+  min-height: 0;
+  margin-bottom: -1px;
+  padding: 0;
+  overflow: visible;
+  color: #24180c;
+  background: #fff;
+  border: 1px solid black;
+  border-radius: 0;
+  box-shadow: none;
+  isolation: auto;
+}
+
+.card-ag::before,
+.ripple {
+  display: none;
+}
+
+.card-ag[hidden] {
+  display: none !important;
+}
+
+.num-box,
+.reference-btn {
+  position: static;
+  transform: none;
+  display: grid;
+  place-items: center;
+  width: auto;
+  height: auto;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.card-ag h3,
+.copy-btn,
+.card-ag p {
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 10px;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  font: inherit;
+  overflow-wrap: anywhere;
+}
+
+.copy-btn:hover {
+  filter: none;
+  background: #f2f2f2;
+}
+
+.reference-btn {
+  padding: 8px;
+  cursor: pointer;
+}
+
+.numbox,.copy-btn,.card-ag{
+	text-align:left; color:black;
+	align-items: center;
+	}
+  }
