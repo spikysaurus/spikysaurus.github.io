@@ -68,7 +68,6 @@
   border-bottom: 0;
   border-radius: 6px 6px 0 0;
   color: #0077cc;
-  font-weight: 500;
   text-decoration: none;
 }
 
@@ -88,18 +87,10 @@ a {
   color: red;
 }
 
-.addons-card video {
-  display: block;
-  width: 640px;
-  max-width: 100%;
-  height: auto;
-}
-
+.addons-card video,
 .addons-card img {
   display: block;
-  width: 360px;
-  max-width: 100%;
-  height: auto;
+  max-width: 360px;
 }
 
 #topBtn {
@@ -124,16 +115,17 @@ a {
   display: block;
 }
 
-video {
-  display: block;
-  width: 100%;
-  max-width: 100%;
-  height: auto;
-}
-
+.addons-card video,
 .addons-card img {
   display: block;
   width: 100%;
+  height: auto;
+}
+
+.addons-list a {
+  border: 0px solid #ccc;
+  border-bottom: 0;
+  border-radius: 0px 0px 0 0;
 }
 
 }
@@ -158,17 +150,20 @@ video {
   <p class="addons-header">Information</p>
   <ul class="addons-list">
     <li><a href="#intro">Intro</a></li>
+    <li><a href="#download">Download Addon</a></li>
     <li><a href="#installation">Installation</a></li>
     <li><a href="#tips">Tips</a></li>
   </ul>
   
 <div id="intro">
     <p><b>SakugaGP</b> is a collection of Free Grease Pencil addons made by 2D Animator for 2D Animators.</p>
+</div>
 
-    <p><b>Download</b> : 
-    <a href="https://sadewoo.gumroad.com/l/SakugaGP" target="_blank">Gumroad</a> 
+<div id="download">
+	Download Links : 
+	<a href="https://sadewoo.gumroad.com/l/SakugaGP" target="_blank">Gumroad</a> 
     <a href="https://github.com/spikysaurus/Blender-SakugaGP/tree/main/_releases/latest" target="_blank">Github</a>
-    </p>
+    <p><b>Requirement</b> : Blender v5.3+</p>
     <ul>
 		<li>
 			Download the addons via Gumroad to get email update notifications
@@ -176,9 +171,8 @@ video {
 		<li>
 			Ask questions or report any bug on SakugaGP's Discord Server
 		</li>
-		</ul>
-		
-    <p><b>Requirement</b> : Blender v5.3+</p>
+    </ul>
+    
 </div>
 
 <div id="installation">
