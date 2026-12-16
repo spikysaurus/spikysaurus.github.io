@@ -20,7 +20,10 @@
 	  font-family: Arial, sans-serif;
 	  box-sizing: border-box;
 	}
-
+	
+.addons-card[hidden] {
+  display: none;
+}
   .addons-header {
     font-size: 1.2em;
     font-weight: bold;
@@ -30,29 +33,39 @@
     padding-bottom: 5px;
   }
 
-  .addons-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-  }
+.addons-list {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  white-space: nowrap;
+  list-style: none;
+  padding: 0 0 6px;
+  margin: 0;
+  scrollbar-width: thin;
+}
 
-  .addons-list li {
-    margin: 8px 0;
-  }
+.addons-list li {
+  flex: 0 0 auto;
+  margin: 0;
+}
 
-  .addons-list a {
-    text-decoration: none;
-    color: #0077cc;
-    font-weight: 500;
-    padding: 6px 10px;
-    border-radius: 4px;
-    display: inline-block;
-  }
+.addons-list a {
+  display: block;
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-bottom: 0;
+  border-radius: 6px 6px 0 0;
+  color: #0077cc;
+  text-decoration: none;
+  font-weight: 500;
+}
 
-  .addons-list a:hover {
-    background-color: #0077cc;
-    color: #fff;
-  }
+.addons-list a:hover,
+.addons-list a[aria-selected="true"] {
+  background: #0077cc;
+  color: #fff;
+}
+
 
   .addons-list .num {
     font-weight: bold;
@@ -84,6 +97,8 @@
 }
 
 }
+
+
 </style>
 </head>
 
@@ -106,7 +121,7 @@
     </p>
     
     
-    <p><b>Requirement</b> : Blender v5.x</p>
+    <p><b>Requirement</b> : Blender v5.3+</p>
 </div>
 
 <div class="addons-card">
@@ -136,75 +151,106 @@
 <div class="addons-card">
   <p class="addons-header">Addons</p>
   <ul class="addons-list">
-    <li><a href="#exporter">☀️ Exporter</a></li>
-    <!--li><a href="#importer">☀️ Importer (WIP)</a></li-->
-    <li><a href="#extra-tools">☀️ Extra Tools</a></li>
-    <li><a href="#brush-sizes">☀️ Brush Sizes</a></li>
-    <li><a href="#camera">☀️ Camera</a></li>
-    <li><a href="#manager">☀️ Manager</a></li>
-    <li><a href="#extras">☀️ Extras</a></li>
-    <li><a href="#stamps">☀️ Stamps</a></li>
+    <li><a href="#exporter">Exporter</a></li>
+    <li><a href="#extra-tools">Extra Tools</a></li>
+    <li><a href="#brush-sizes">Brush Sizes</a></li>
+    <li><a href="#camera">Camera</a></li>
+    <li><a href="#manager">Manager</a></li>
+    <li><a href="#extras">Extras</a></li>
+    <li><a href="#stamps">Stamps</a></li>
     <li><a href="#recommended-addons">★ Recommended Addons</a></li>
-    
   </ul>
-</div>
 
 
-<div id="exporter" class="addons-card">
-    <p class="addons-header">Exporter</p>
-    
+
+<div id="exporter">
     <ul>
 		<img src="assets/img/1.png"/>
+        
         <li>
-            Turn On/Off Antialiasing</p>
+            <b>Format</b>
         </li>
+			<ul>
+				<li>
+					Quicky set render output as Video/Image with or without transparency (automatically)
+				</li>
+				<li>
+					Turn On/Off Antialiasing
+				</li>
+				
+			</ul>
+        
         <li>
-            Quicky set render output as Video/Image with or without transparency </p>
+            <b>Render Keyframes</b>
         </li>
-        <li>
-            Render Keyframes : This feature is for rendering the keyframes (cels) only </p>
-        </li>
-        <li>
-            You have to set render to image formats (JPG/PNG/TGA) before rendering the keyframes. </p>
-        </li>
-        <li>
-            You can change the filename for exported images as Counting Numbers or Frame Numbers. </p>
-        </li>
-        <li>
-            By default the keyframes data is referenced to layers that named "data" in every Grease Pencil Objects that you put in the list. </p>
-			<img src="assets/img/2.png"/>
-        </li>
-        <li>
-           You can export the keyframes data as .xdts with <b>Export XDTS</b> button, also <b>Copy Command </b>is for copying the keyframe data as text command , this command is meant to be pasted into Auto-Sheet (a Timesheet web-tool by Moaang <a href="https://moaang.github.io/auto-sheet/" class="text-Internet_20_link">https://moaang.github.io/auto-sheet</a>/ ) </p>
-        </li>
-        <li>
-            Rendered Keyframes are exported inside your project file's current folder inside "export" folder. the Exported .xdts file as well. </p>
-        </li>
-        <li>
-            <b>Render Current Layer </b>is for rendering the keyframe of active layer of the active Grease Pencil Object, the render output path for it is based on the Blender's output path in the <b>Output Properties</b> </p>
-        </li>
+        <ul>
+			<li>
+			File naming : You can change the filename for exported images as Counting Numbers or Frame Numbers.
+			</li>
+			
+			<li>
+			Targets : 
+				<ul>
+					<li>
+						Input name of the layer that it's keyframes data will used for rendering keyframes (Default:data)
+					</li>
+					<li>
+						Input Grease Pencil Objects's Data name , each Grease Pencils must have layer with the name of that target layer (Default:data)
+					</li>
+				</ul>
+			</li>
+			
+			<li>
+			Skip Keyframe Types :
+				<ul>
+					<li>
+						Select multiple keyframe types to skip them during rendering keyframes (Default:EXTREME)
+					</li>
+				</ul>
+			</li>
+			
+			
+			<li>
+			Render Layer's Keys of :
+				<ul>
+					<li>
+						Target : For rendering target keyframes (You have to set render to image formats (JPG/PNG/TGA) before pressing this)
+					</li>
+					<li>
+						Target : For rendering current active layer's keyframes
+					</li>
+				</ul>
+			</li>
+        </ul>
+       
+       
+		<li>
+            <b>Export Timesheet</b>
+		</li>
+			<ul>
+				<li>
+				XDTS : for exporting .xdts file (using the Targets data)
+				</li>
+				<li>
+				AutoSheet Cmd : for copying AutoSheet Command (using the Targets data), this command is meant to be pasted into Auto-Sheet (a Timesheet web-tool by Moaang <a href="https://moaang.github.io/auto-sheet/" class="text-Internet_20_link">https://moaang.github.io/auto-sheet</a>
+				</li>
+			</ul>
+       
+		<li>
+            <b>Export as File</b>
+		</li>
+			<ul>
+				<li>
+				ORA : for exporting the animation as .ora file (Drawpile format)(using the Targets data)
+				</li>
+			</ul>
+		<li>
+			Rendered/Exported Files are saved in "export" folder in the same path as your blender (.blend) file, inside the Exporter Addon's header popover menu there is a button for opening that "export" folder using File Explorer
+		</li>
     </ul>
 </div>
- 
- <!--div id="importer" class="addons-card">
-    <p class="addons-header">Importer</p>
-    <img src="assets/img/importer-1.png"/>
-    <ul>
-        <li>
-			Drag & Drop Image/Video from your File Manager into Blender Viewport to import them as Mesh Plane or Reference </p>
-		</li>
-        <li>
-			You can also import them as Mesh Plane or Reference by clicking Paste from Clipboard buttons
-			<br>(<b>Pillow</b> is need to be installed first! , For Linux Mint XFCE user like me, you need to install <b>CopyQ</b> ) </p>
-		</li>
-		<li>
-			(Planned Feature) Import image directly into grease pencil frames </p>
-		</li>
-	</ul>
-</div-->
 
- <div id="extra-tools" class="addons-card">
-    <p class="addons-header">Extra Tools</p>
+ <div id="extra-tools">
     User customizable buttons in the toolbar
     <ul>
 		<img src="assets/img/3.png"/>
@@ -221,8 +267,7 @@
     </ul>
 </div>
 
-<div id="brush-sizes" class="addons-card">
-    <p class="addons-header">Brush Sizes</p>
+<div id="brush-sizes">
     Brush Sizes Palette like Krita/CSP
     <ul>
 		<img src="assets/img/5.png"/>
@@ -238,8 +283,7 @@
     </ul>
 </div>
 
-<div id="camera" class="addons-card">
-    <p class="addons-header">Camera</p>
+<div id="camera">
     Adds Camera Mirror/Rotation without leaving Grease Pencil Draw Mode and Import Animation Template
 	<ul>
 		<img src="assets/img/6.png"/></li>
@@ -283,8 +327,7 @@
     Overscan is a feature that makes Camera resizing behave like canvas resizing similar to other drawing programs (the Overscan script is originated from <a href="https://projects.blender.org/pioverfour/camera_overscan" target="_blank">https://projects.blender.org/pioverfour/camera_overscan)</a></b>
 </div>
 
-<div id="manager" class="addons-card">
-    <p class="addons-header">Manager</p>
+<div id="manager">
     <ul>
 		<img src="assets/img/9.png"/>
 		<li>
@@ -312,8 +355,7 @@
     </ul>
  </div>
  
- <div id="extras" class="addons-card">
-    <p class="addons-header">Extras</p>
+ <div id="extras">
     Extra features for SakugaGP
     <ul>
 		<img src="assets/img/10.png"/>
@@ -329,8 +371,7 @@
         </li>
     </ul>
 </div>
-<div id="stamps" class="addons-card">
-   <p class="addons-header">Stamps</p>
+<div id="stamps">
    <ul>
 		<img src="assets/img/stamps-1.png"/>
 		<li>
@@ -343,8 +384,7 @@
 	</ul>
 </div>
 
-<div id="recommended-addons" class="addons-card">
-   <p class="addons-header">Recommended Addons</p>
+<div id="recommended-addons">
    <ul>
         <li>
 			<a href="https://github.com/chsh2/nijiGPen" target="_blank"><b>NijiGPen</b></a> - Line Cleanup/ Boolean operations like erasing fills / Export .psd file / Image vectorization / Paste SVG / Etc </p>
@@ -385,6 +425,8 @@
 	</ul>
 </div>
 
+</div>
+
 <button id="topBtn"><span class="bl-icons-tria_up_bar"></span>‎</button>
 
 <script>
@@ -392,6 +434,26 @@ const b=document.getElementById("topBtn");
 window.onscroll=()=>b.style.display=(scrollY>200)?"block":"none";
 b.onclick=()=>scrollTo({top:0,behavior:"smooth"});
 </script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const tabs = [...document.querySelectorAll(".addons-list a")];
+  const panels = tabs.map(t => document.querySelector(t.hash)).filter(Boolean);
+
+  function show(tab) {
+    tabs.forEach(t => t.setAttribute("aria-selected", t === tab));
+    panels.forEach(p => p.hidden = `#${p.id}` !== tab.hash);
+  }
+
+  tabs.forEach(t => t.onclick = e => {
+    e.preventDefault();
+    show(t);
+  });
+
+  if (tabs[0]) show(tabs[0]);
+});
+</script>
+
 
 <script src="../../assets/js/starfield.js"></script>
 </body>
