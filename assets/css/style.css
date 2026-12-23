@@ -201,7 +201,7 @@ h1 {
   position: relative;
   display: flex;
   flex-wrap: wrap;
-  gap: 20px;
+  gap: 8px;
   max-width: 1200px;
   margin: 15px auto;
   padding-top: 20px;
@@ -228,6 +228,7 @@ h1 {
   flex: 1 1 100%;
   text-align: center;
   color:white;
+  padding-bottom:8px;
 }
 
 .main-title {
@@ -260,7 +261,7 @@ h1 {
 }
 
 .left,.right{flex:1 1 100%;width:100%;max-width:100%}
-.left{display:flex;flex-direction:column;align-items:center}
+.left{display:flex;flex-direction:column;align-items:center;}
 .right{max-height:500px;overflow-y:auto;border-radius:10px}
 
 
@@ -306,26 +307,36 @@ h1 {
   scrollbar-width: thin;
 }
 
-.card-main{position:relative;display:flex;align-items:end;min-height:140px;overflow:hidden;border-radius:12px;background:white;color:#fff;cursor:pointer;background-repeat:no-repeat;background-position:center;box-shadow:0 3px 10px #0003;transition:transform .2s}
+.card-main{position:relative;display:flex;align-items:end;min-height:140px;overflow:hidden;border-radius:12px;background:purple;color:#fff;cursor:pointer;background-repeat:no-repeat;background-position:center;box-shadow:0 3px 10px #0003;transition:transform .2s}
 .card-main:hover{transform:translateY(-4px)}
 .card-main:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#000d)}
 .card-info{position:static;padding:14px}
-.overlay-genre{position:absolute;top:5px;right:5px;z-index:2;padding:3px 8px;border-radius:999px;background:lightblue;color:#123;font-size:.8rem;opacity:.95}
+.overlay-genre{position:absolute;top:5px;right:5px;z-index:2;padding:3px 8px;border-radius:16px;background:lightblue;color:#123;font-size:.8rem;opacity:.95}
 .overlay-title{position:relative;z-index:1;font-weight:700}
-.scroll-arrow{padding-bottom:5px;display:none;position:absolute;top:50%;z-index:3;transform:translateY(-50%);border:1px solid #0000f1;border-radius:8px;background:darkblue;color:white;font-size:30px;cursor:pointer}
+.scroll-arrow{display:none;position:absolute;top:50%;z-index:3;transform:translateY(-50%);width:50px;height:50px;padding:0;border:0;border-radius:50%;background-color:red;cursor:pointer;font-size:0}
+.scroll-arrow:after{content:"";position:absolute;inset:11px;background:white;mask:center/contain no-repeat}
 .scroll-arrow.show{display:block}
-.scroll-arrow.left{left:8px;width: 50px; height:50px;}
-.scroll-arrow.right{right:8px;width: 50px; height:50px}
+.scroll-arrow.left{left:8px}
+.scroll-arrow.left:after{mask-image:url("https://upload.wikimedia.org/wikipedia/commons/8/8a/OOjs_UI_indicator_arrow-rtl.svg")}
+.scroll-arrow.right{right:8px}
+.scroll-arrow.right:after{mask-image:url("https://upload.wikimedia.org/wikipedia/commons/9/9d/OOjs_UI_indicator_arrow-ltr.svg")}
+.scroll-arrow.left,.scroll-arrow.right{width:50px;height:50px}
 
 @media (max-width: 768px) {
-  .container {
+	.centered-section{
+	padding-bottom:16px;
+	}
+	.right{
+	padding-bottom:8px;
+	}
+	.container {
 	padding-left:10px;
 	padding-right:10px;
-  }
-  
-  .video-wrapper iframe {
-    height: 300px;
-  }
+	}
+
+	.video-wrapper iframe {
+	height: 300px;
+	}
 
 }
 
