@@ -1,76 +1,42 @@
-// Canvas setup
-const canvas = document.createElement('canvas');
-document.body.appendChild(canvas);
-const ctx = canvas.getContext('2d');
-canvas.width = window.innerWidth;
-canvas.height = window.innerHeight;
-canvas.style.position = "fixed";
-canvas.style.top = "0";
-canvas.style.left = "0";
-canvas.style.zIndex = "-1"; // behind HTML
+const c=document.createElement('canvas'),x=c.getContext('2d');document.body.append(c);Object.assign(c.style,{position:'fixed',inset:0,zIndex:-1});
+const fit=()=>{c.width=innerWidth;c.height=innerHeight};fit();addEventListener('resize',fit);
+const img=new Image;img.src='https://opengameart.org/sites/default/files/styles/medium/public/flare_0_0.png';
+const ps=Array.from({length:100},()=>({x:Math.random()*c.width,y:Math.random()*c.height,s:8+Math.random()*24,v:0.5+Math.random()*1.5,w:(Math.random()-.5)*.6,o:Math.random(),f:.01+Math.random()*.02,d:Math.random()<.5?-1:1}));
+function animate(){x.clearRect(0,0,c.width,c.height);for(const p of ps){p.y+=p.v;p.x+=p.w;if(p.y>c.height+p.s){p.y=-p.s;p.x=Math.random()*c.width}if(p.x<-p.s)p.x=c.width+p.s;if(p.x>c.width+p.s)p.x=-p.s;p.o+=p.f*p.d;if(p.o<=0||p.o>=1){p.o=Math.max(0,Math.min(1,p.o));p.d*=-1}if(img.complete){x.globalAlpha=p.o;x.drawImage(img,p.x-p.s/2,p.y-p.s/2,p.s,p.s)}}x.globalAlpha=1;requestAnimationFrame(animate)}animate();
 
-// Load flare image
-const flareImg = new Image();
-flareImg.src = "https://opengameart.org/sites/default/files/styles/medium/public/flare_0_0.png";
+const box = document.querySelector(".corners");
+const image = 'url("https://upload.wikimedia.org/wikipedia/commons/3/3f/Joseph_Watson_ornamental_corner_19.svg")';
+const positions = [
+  ["top", "left", ""],
+  ["top", "right", "scaleX(-1)"],
+  ["bottom", "right", "scale(-1)"],
+  ["bottom", "left", "scaleY(-1)"]
+];
 
-// Particle class
-class Particle {
-  constructor(x, y) {
-    this.x = x;
-    this.y = y;
-    this.vx = Math.random() * 2 - 1;
-    this.vy = Math.random() * 2 - 1;
-    this.size = Math.random() * 24 + 8;
+box.style.position = "relative";
 
-    // Twinkle animation properties
-    this.opacity = Math.random(); // start at random brightness
-    this.fadeSpeed = 0.01 + Math.random() * 0.02; // random fade speed
-    this.fadeDirection = Math.random() < 0.5 ? -1 : 1; // fade in or out first
-  }
-  update() {
-    this.x += this.vx;
-    this.y += this.vy;
-    if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
-    if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+(async () => {
+  const box = document.querySelector(".corners");
+  const url = "https://upload.wikimedia.org/wikipedia/commons/3/3f/Joseph_Watson_ornamental_corner_19.svg";
+  const svg = await (await fetch(url)).text();
+  const colored = svg
+    .replace(/(fill|stroke)="[^"]*"/g, '$1="#0054e3"')
+    .replace(/(fill|stroke):[^;}"]+/g, "$1:#0054e3");
+  const image = `url("data:image/svg+xml,${encodeURIComponent(colored)}")`;
+  const positions = [
+    ["top", "left", ""], ["top", "right", "scaleX(-1)"],
+    ["bottom", "right", "scale(-1)"], ["bottom", "left", "scaleY(-1)"]
+  ];
 
-    // Update opacity for twinkle
-    this.opacity += this.fadeSpeed * this.fadeDirection;
-    if (this.opacity <= 0) {
-      this.opacity = 0;
-      this.fadeDirection = 1; // switch to fade in
-    } else if (this.opacity >= 1) {
-      this.opacity = 1;
-      this.fadeDirection = -1; // switch to fade out
-    }
-  }
-  draw() {
-    if (flareImg.complete) {
-      ctx.globalAlpha = this.opacity;
-      ctx.drawImage(flareImg, this.x - this.size/2, this.y - this.size/2, this.size, this.size);
-      ctx.globalAlpha = 1.0; // reset alpha
-    }
-  }
-}
-
-// Particle system
-const particles = [];
-for (let i = 0; i < 100; i++) {
-  particles.push(new Particle(Math.random() * canvas.width, Math.random() * canvas.height));
-}
-
-// Animation loop
-function animate() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  particles.forEach(p => {
-    p.update();
-    p.draw();
+  box.style.position = "relative";
+  positions.forEach(([v, h, flip]) => {
+    const corner = document.createElement("span");
+    Object.assign(corner.style, {
+      position: "absolute", width: "64px", height: "64px",
+      [v]: "5px", [h]: "5px",
+      background: `${image} center / contain no-repeat`,
+      transform: flip
+    });
+    box.appendChild(corner);
   });
-  requestAnimationFrame(animate);
-}
-animate();
-
-// Resize handling
-window.addEventListener('resize', () => {
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
-});
+})();

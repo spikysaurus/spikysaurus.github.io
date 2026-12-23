@@ -36,10 +36,10 @@
 <div class="box-container" id="boxContainer">
 </div>
 
- <div class="container corners" style="padding-bottom:70px;">
+ <div class="container corners">
 
   <div class="centered-section" >
-    <h2 class="main-title">⋆✦ FEATURED WORKS ✦⋆</h2>
+    <h2 class="main-title">FEATURED WORKS</h2>
   </div>
 
   <div class="left">
@@ -54,7 +54,9 @@
   </div>
 
   <div class="right">
+<!--
     <div class="subtitle"> ▼ ▼ ▼  Scroll down here to see more ▼ ▼ ▼ </div>
+-->
     <div class="grid" id="playlist"></div>
   </div>
   
@@ -63,72 +65,53 @@
  
 </div>
 
-
 <script>
-const videoFrame = document.getElementById('videoFrame');
-const resetTitle = document.getElementById('resetVideo');
-const playlist = document.getElementById('playlist');
+const videoFrame=document.getElementById('videoFrame');
+const resetTitle=document.getElementById('resetVideo');
+const playlist=document.getElementById('playlist');
+const originalLink="https://www.youtube.com/embed/ywGcoaYo3-k?list=PLdk56EjsMhfjwymlCUUltcL63fZDmyZvZ";
+const fallbackThumbnail="https://upload.wikimedia.org/wikipedia/commons/b/b3/Sun-svgrepo-163673.svg";
 
-const originalLink = "https://www.youtube.com/embed/ywGcoaYo3-k?list=PLdk56EjsMhfjwymlCUUltcL63fZDmyZvZ";
-
-const videos = [
-  { url: "pages/animations/titles/Rayearth/index.html", genre: "Anime", title: "Rayearth 2026" },
-  { url: "https://www.youtube.com/embed/nTF6QBu7vMA", genre: "Anime", title: "Yaiba S1 E10" },
-  { url: "https://www.youtube.com/embed/MSiL1tRuQiY", genre: "Anime", title: "Yaiba S1 E21" },
-  { url: "https://x.com/JCStaffSakuga/status/1998352053714686021", genre: "Anime", title: "One Punch Man S3 E9" },
-  { url: "https://www.youtube.com/embed/Bi_s_g2l1Yk", genre: "Anime", title: "Kinnikuman: Perfect Origin Arc S1 E06" },
-  { url: "https://www.youtube.com/embed/akaQ1tarUQo", genre: "Video Game", title: "Inkbound" },
-  { url: "https://www.youtube.com/embed/B_BOYNky24w", genre: "Video Game", title: "Hi-Fi Rush" },
-  { url: "https://www.youtube.com/embed/BLUcapqwyuU", genre: "Video Game", title: "Friday Night Funkin" },
-  { url: "https://www.youtube.com/embed/iZw1_2PFsZE", genre: "Video Game", title: "Vampire Survivors" },
-  { url: "https://www.youtube.com/embed/YQXp2gEoevs", genre: "Video Game", title: "Nova Island" },
-  { url: "https://www.youtube.com/embed/tkAB6crm764", genre: "Cartoon", title: "Animaniacs" },
-  { url: "https://www.youtube.com/embed/-dxDCdMmeyI", genre: "Movie", title: "Tinggal Meninggal" },
-  { url: "https://www.youtube.com/embed/ZArlzeNNAEs", genre: "Cartoon", title: "Helluvaboss" },
-  { url: "https://www.youtube.com/embed/p5pbg6SNWDg", genre: "Cartoon", title: "Craig Before The Creek" },
-  { url: "https://www.youtube.com/embed/IeXNLjLW2FY", genre: "Cartoon", title: "I Heart Arlo" }
+const videos=[
+{url:"https://www.youtube.com/embed/jrJO-U95ZMI",genre:"Mix",title:"Animation Reel 2026"},
+{url:"pages/animations/titles/Rayearth/index.html",genre:"Anime",title:"Rayearth 2026"},
+{url:"https://www.youtube.com/embed/nTF6QBu7vMA",genre:"Anime",title:"Yaiba S1 E10"},
+{url:"https://www.youtube.com/embed/MSiL1tRuQiY",genre:"Anime",title:"Yaiba S1 E21"},
+{url:"https://x.com/JCStaffSakuga/status/1998352053714686021",genre:"Anime",title:"One Punch Man S3 E9"},
+{url:"https://www.youtube.com/embed/Bi_s_g2l1Yk",genre:"Anime",title:"Kinnikuman: Perfect Origin Arc S1 E06"},
+{url:"https://www.youtube.com/embed/akaQ1tarUQo",genre:"Game",title:"Inkbound"},
+{url:"https://www.youtube.com/embed/B_BOYNky24w",genre:"Game",title:"Hi-Fi Rush"},
+{url:"https://www.youtube.com/embed/BLUcapqwyuU",genre:"Game",title:"Friday Night Funkin"},
+{url:"https://www.youtube.com/embed/iZw1_2PFsZE",genre:"Game",title:"Vampire Survivors"},
+{url:"https://www.youtube.com/embed/YQXp2gEoevs",genre:"Game",title:"Nova Island"},
+{url:"https://www.youtube.com/embed/tkAB6crm764",genre:"Cartoon",title:"Animaniacs"},
+{url:"https://www.youtube.com/embed/-dxDCdMmeyI",genre:"Cartoon",title:"Tinggal Meninggal"},
+{url:"https://www.youtube.com/embed/ZArlzeNNAEs",genre:"Cartoon",title:"Helluvaboss"},
+{url:"https://www.youtube.com/embed/p5pbg6SNWDg",genre:"Cartoon",title:"Craig Before The Creek"},
+{url:"https://www.youtube.com/embed/IeXNLjLW2FY",genre:"Cartoon",title:"I Heart Arlo"}
 ];
 
-videos.forEach(video => {
-  const card = document.createElement('div');
-  card.className = 'card-main';
-  card.dataset.video = video.url;
-
-  card.innerHTML = `
-    <div class="overlay-genre">${video.genre}</div>
-    <div class="overlay-title">${video.title}</div>
-  `;
-
-  card.addEventListener('click', () => {
-	  let newVideo = video.url;
-
-	  if (newVideo.includes("youtube.com")) {
-		// Handle YouTube embeds inside iframe
-		if (newVideo.includes("?")) {
-		  newVideo += "&autoplay=1";
-		} else {
-		  newVideo += "?autoplay=1";
-		}
-		videoFrame.src = newVideo;
-		videoFrame.scrollIntoView({ behavior: 'smooth', block: 'center' });
-		videoFrame.focus();
-	  } else {
-		// Open non-YouTube links in a new tab
-		window.open(newVideo, "_blank");
-	  }
-	});
-
-
+videos.forEach(video=>{
+  const card=document.createElement('div');
+  card.className='card-main';
+  const id=video.url.match(/youtube\.com\/embed\/([^?]+)/)?.[1];
+  const thumbnail=id?`https://img.youtube.com/vi/${id}/hqdefault.jpg`:fallbackThumbnail;
+  card.style.backgroundImage=`url("${thumbnail}")`;
+  card.innerHTML=`<div class="card-info"><div class="overlay-genre">${video.genre}</div><div class="overlay-title">${video.title}</div></div>`;
+  card.addEventListener('click',()=>{
+    if(video.url.includes('youtube.com')){
+      videoFrame.src=video.url+(video.url.includes('?')?'&':'?')+'autoplay=1';
+      videoFrame.scrollIntoView({behavior:'smooth',block:'center'});
+      videoFrame.focus();
+    }else{
+      window.open(video.url,'_blank','noopener,noreferrer');
+    }
+  });
   playlist.appendChild(card);
 });
 
-resetTitle.addEventListener('click', () => {
-  videoFrame.src = originalLink;
-});
-
-   
+resetTitle.addEventListener('click',()=>videoFrame.src=originalLink);
 </script>
-
 
 <div class="chat-bubble" id="chatBubble">
   <img class="profile-icon" >
@@ -144,8 +127,8 @@ resetTitle.addEventListener('click', () => {
 
 <script>
 const newBoxes = [
-  { text: "ANIMATIONS", img: "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3eGV6NXM0Zmhzdmc4cmxyZnA2aGJuM3lldGYxN2M3NTQ2dTZsbXBnbiZlcD12MV9naWZzX3JlbGF0ZWQmY3Q9Zw/FmLecXUlTqZ6o/giphy.gif", url: "pages/animations/index.html" },
-  { text: "ARTWORKS", img: "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3eGV6NXM0Zmhzdmc4cmxyZnA2aGJuM3lldGYxN2M3NTQ2dTZsbXBnbiZlcD12MV9naWZzX3JlbGF0ZWQmY3Q9Zw/FmLecXUlTqZ6o/giphy.gif", url: "pages/gallery/Artworks_Archive_of_Sadewoo.pdf" }
+  { text: "ANIMATIONS", img: "https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExMjZ2NTBxemxjNzk3anZpd2g2amZ6c2g5cmFjdHdyN2IyMGpyOHI5ZyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/l2v1YQMVH8rEAstMyK/giphy.gif", url: "pages/animations/index.html" },
+  { text: "ARTWORKS", img: "https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExcDh3MDZhcjlnYWV2ZDcyMWxoaThodTNmOWNsbWUxN2ZudzBzNTU2biZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/l4KihuqeuJEi9qLSM/giphy.gif", url: "pages/gallery/Artworks_Archive_of_Sadewoo.pdf" }
 ];
 
 const container = document.getElementById('boxContainer');
@@ -171,7 +154,7 @@ newBoxes.forEach(data => {
     
 </body>
 <footer>
- Website updated on 2026-12-13
+ Website updated on 2026-12-23
  </footer>
 </html>
 

@@ -74,7 +74,10 @@ h1 {
   z-index: 0;
   transition: transform 0.3s ease;
 
-  clip-path: polygon(
+}
+
+.nav-card,.card-main{
+ clip-path: polygon(
     0 0,
     calc(100% - var(--s)) 0,
     100% var(--s),
@@ -82,8 +85,7 @@ h1 {
     var(--s) 100%,
     0 calc(100% - var(--s))
   );
-}
-
+  }
 
 .nav-card::before {
   content: "";
@@ -131,6 +133,10 @@ h1 {
   );
 }
 
+.nav-card:hover {
+  transform: rotate(-3deg);
+}
+
 .nav-card label {
   position: relative;
   z-index: 2;
@@ -150,9 +156,7 @@ h1 {
 }
 
 
-.nav-card:hover {
-  transform: rotate(-3deg);
-}
+
 
 .ornament {
   position: relative;
@@ -200,7 +204,10 @@ h1 {
   gap: 20px;
   max-width: 1200px;
   margin: 15px auto;
-  padding: 20px;
+  padding-top: 20px;
+  padding-bottom:70px;
+  padding-left:50px;
+  padding-right:50px;
   background: linear-gradient(0deg, #00006a, darkblue 80%) no-repeat;
 	border: 3px solid;
 	border-image: repeating-linear-gradient(
@@ -215,6 +222,7 @@ h1 {
   isolation: isolate;
 }
 
+/*
 .corners::before {
   content: "";
   position: absolute;
@@ -229,6 +237,7 @@ h1 {
     url("https://upload.wikimedia.org/wikipedia/commons/e/e7/Corner_Ornament_Black_Down_Left.svg") bottom left / 64px 64px no-repeat,
     url("https://upload.wikimedia.org/wikipedia/commons/c/c5/Corner_Ornament_Black_Down_Right.svg") bottom right / 64px 64px no-repeat;
 }
+*/
 
 .centered-section {
   flex: 1 1 100%;
@@ -242,6 +251,7 @@ h1 {
   font-size: 28px;
   font-weight: bold;
   margin: 0;
+  color:white;
   text-shadow:
     -1px -1px 0 gray,
      1px -1px 0 black,
@@ -252,7 +262,8 @@ h1 {
     -1px  0   0 black,
      1px  0   0 black;
 }
-
+.main-title::before{content:"⋆⋅"}
+.main-title::after{content:"⋅⋆"}
 
 .subtitle {
   font-size: 16px;
@@ -301,43 +312,77 @@ h1 {
   
 }
 
+#playlist {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 16px;
+}
+
 .card-main {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 10px;
+  position: relative;
+  min-height: 140px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: white;
+  color: #fff;
   cursor: pointer;
-  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: end;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  box-shadow: 0 3px 10px #0003;
+  transition: transform .2s;
 }
 
 .card-main:hover {
-  background: darkblue;
+  transform: translateY(-4px);
 }
 
-.overlay-title {
-  order: 1;
-  font-size: 14px;
-  font-weight: bold;
-  color: white;
+.card-main:after {
+  content: "";
+  position: absolute;
+  inset: 35% 0 0;
+  background: linear-gradient(transparent, #000d);
+}
+
+.card-info {
+  position: static;
+  padding: 14px;
 }
 
 .overlay-genre {
-  order: 2;
-  font-size: 12px;
-  color: yellow;
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  z-index: 2;
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background-color: lightblue;
+  color: #123;
+  font-size: .8rem;
+  opacity: .95;
 }
 
+.overlay-title {
+  position: relative;
+  z-index: 1;
+  font-weight: 700;
+}
+.overlay-title{font-weight:700}
 
 
 @media (max-width: 768px) {
   .container {
     flex-direction: column;
     align-items: center;
+	padding-left:10px;
+	padding-right:10px;
   }
 
   .left, .right {
-    flex: 1 1 100%; /* full width */
+    flex: 1 1 100%;
     max-width: 100%;
   }
 
@@ -475,6 +520,22 @@ h1 {
 	margin: auto;
 }
 
+.social-group {
+  display: flex;
+  flex-direction: row;
+  gap: 5px;
+}
+
+.social-group .social-btn {
+  flex: 1;
+  justify-content: center;
+  min-width: 0;
+}
+
+.social-list .main-title{
+padding-top:10px;
+padding-bottom:10px;
+}
 .social-btn {
 	border-radius: 8px;
 	background: linear-gradient(to right, black, #0f0061);
@@ -559,15 +620,15 @@ justify-content: center;
 
 @media (max-width: 1200px) {
 
-	.left {
-		width: 100%;
-	}
+	
 
 }
 
-
-
 @media (max-width: 1300px) {
+.left {
+	width: 100%;
+}
+	
   .profile-icon {
     bottom: 20px;
     right: 20px;
@@ -639,8 +700,6 @@ justify-content: center;
 }
 
 @media (max-width: 480px) {
-	.article-card {
-	}
 
 	.article-card h2 {
 		font-size: 1.2rem;
