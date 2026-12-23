@@ -312,65 +312,13 @@ h1 {
   
 }
 
-#playlist {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-  gap: 16px;
-}
-
-.card-main {
-  position: relative;
-  min-height: 140px;
-  overflow: hidden;
-  border-radius: 12px;
-  background: white;
-  color: #fff;
-  cursor: pointer;
-  display: flex;
-  align-items: end;
-  background-repeat: no-repeat;
-  background-position: center;
-  box-shadow: 0 3px 10px #0003;
-  transition: transform .2s;
-}
-
-.card-main:hover {
-  transform: translateY(-4px);
-}
-
-.card-main:after {
-  content: "";
-  position: absolute;
-  inset: 35% 0 0;
-  background: linear-gradient(transparent, #000d);
-}
-
-.card-info {
-  position: static;
-  padding: 14px;
-}
-
-.overlay-genre {
-  position: absolute;
-  top: 5px;
-  right: 5px;
-  z-index: 2;
-  display: inline-block;
-  padding: 3px 8px;
-  border-radius: 999px;
-  background-color: lightblue;
-  color: #123;
-  font-size: .8rem;
-  opacity: .95;
-}
-
-.overlay-title {
-  position: relative;
-  z-index: 1;
-  font-weight: 700;
-}
-.overlay-title{font-weight:700}
-
+#playlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-height:70vh;overflow-y:auto}
+.card-main{position:relative;display:flex;align-items:end;min-height:140px;overflow:hidden;border-radius:12px;background:white;color:#fff;cursor:pointer;background-repeat:no-repeat;background-position:center;box-shadow:0 3px 10px #0003;transition:transform .2s}
+.card-main:hover{transform:translateY(-4px)}
+.card-main:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#000d)}
+.card-info{position:static;padding:14px}
+.overlay-genre{position:absolute;top:5px;right:5px;z-index:2;padding:3px 8px;border-radius:999px;background:lightblue;color:#123;font-size:.8rem;opacity:.95}
+.overlay-title{position:relative;z-index:1;font-weight:700}
 
 @media (max-width: 768px) {
   .container {
