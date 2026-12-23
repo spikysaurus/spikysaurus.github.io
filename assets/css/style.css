@@ -556,6 +556,128 @@ justify-content: center;
 	color: red;
 }
 
+.addons-card {
+  display: block;
+  width: 100%
+  min-width: 0;;
+  margin: 20px 0;
+  padding: 15px;
+  box-sizing: border-box;
+
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: #f9f9f9;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+
+  color: #000;
+  font-family: Arial, sans-serif;
+  text-align: left;
+}
+
+.addons-card[hidden] {
+  display: none;
+}
+
+.addons-header {
+  margin: 0 0 10px;
+  padding-bottom: 5px;
+  border-bottom: 2px solid #0077cc;
+  color: #333;
+  font-size: 1.2em;
+  font-weight: bold;
+}
+
+.addons-list {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 4px;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0 0 6px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  list-style: none;
+  white-space: nowrap;
+}
+
+.addons-list li {
+  flex: 0 0 auto;
+}
+
+
+.addons-list a {
+  display: block;
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-bottom: 0;
+  border-radius: 6px 6px 0 0;
+  color: #0077cc;
+  text-decoration: none;
+}
+
+.addons-list a:hover,
+.addons-list a[aria-selected="true"] {
+  background: #0077cc;
+  color: #fff;
+}
+
+.addons-list .num {
+  margin-right: 6px;
+  color: #555;
+  font-weight: bold;
+}
+
+a {
+  color: red;
+}
+
+.addons-card video,
+.addons-card img {
+  display: block;
+  max-width: 360px;
+}
+
+#topBtn {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  display: none;
+  padding: 10px 15px;
+  border: 0;
+  border-radius: 10px;
+  background: orange;
+  color: #fff;
+  cursor: pointer;
+}
+
+#topBtn:hover {
+  background: red;
+}
+
+@media (max-width: 900px) {
+  .addons-list {
+  display: block;
+}
+
+.addons-card video,
+.addons-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.addons-list a {
+  border: 0px solid #ccc;
+  border-bottom: 0;
+  border-radius: 0px 0px 0 0;
+}
+
+}
+
 @media (max-width: 1200px) {
 
 	
