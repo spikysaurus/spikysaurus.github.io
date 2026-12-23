@@ -139,21 +139,16 @@ resetTitle.addEventListener("click", () => {
 </script>
 
 <div class="chat-bubble" id="chatBubble">
-  <img class="profile-icon">
-  <span>
-	I'm Sadewoo the Animator<br>Welcome to my website!!
-  
-  <div style="font-size:14px;color:gold;">Website updated on 2026-12-23</div>
-  
-  </span>
+  <img class="profile-icon" src="assets/icon.png" alt="">
+  <div class="chat-copy">
+    <div class="chat-header"><div class="chat-header-txt">Sade Sadewoo</div></div>
+    <div class="chat-message">I'm Sadewoo the Animator<br>Welcome to my website !!</div>
+    <div class="chat-update">Website updated on 2026-12-23</div>
+  </div>
 </div>
 
 <script>
-const chatBubble = document.getElementById("chatBubble");
-
-chatBubble.addEventListener("click", () => {
-  chatBubble.style.display = "none";
-});
+document.getElementById("chatBubble").addEventListener("click",function(){this.style.display="none"});
 </script>
 
 <script>
